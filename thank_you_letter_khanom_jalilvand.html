@@ -1,0 +1,646 @@
+	<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نامه‌ای برای خانم جلیلوند ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #fbf3ef, #e8cfd0);
+}
+
+/* شکلک‌های شناور */
+#emojis {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.emoji {
+    position: absolute;
+    bottom: -70px;
+    animation: floatUp linear infinite;
+    opacity: 0.75;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-50vh) rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* صفحه اصلی */
+.home {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.title {
+    color: #76505b;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+/* پاکت */
+.envelope {
+    position: relative;
+    width: 330px;
+    height: 220px;
+    cursor: pointer;
+
+    filter: drop-shadow(0 18px 25px rgba(0,0,0,.2));
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: #b77c86;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* قسمت‌های پایین پاکت */
+.envelope-body::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 0;
+
+    border-style: solid;
+    border-width: 0 165px 125px 0;
+    border-color: transparent #a86e79 transparent transparent;
+}
+
+.envelope-body::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 0;
+
+    border-style: solid;
+    border-width: 0 0 125px 165px;
+    border-color: transparent transparent #a86e79 transparent;
+}
+
+/* در پاکت */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 165px solid transparent;
+    border-right: 165px solid transparent;
+    border-top: 125px solid #d19aa0;
+
+    transform-origin: top center;
+    transition: transform .7s ease;
+
+    z-index: 5;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* مهر قلب */
+.seal {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+
+    transform: translate(-50%, -50%);
+
+    width: 64px;
+    height: 64px;
+
+    background: #fff;
+    border: 3px solid #76505b;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+
+    z-index: 10;
+}
+
+/* متن زیر پاکت */
+.hint {
+    margin-top: 22px;
+    color: #76505b;
+    font-size: 16px;
+}
+
+/* صفحه نامه */
+.letter-page {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(91, 55, 64, .84);
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .5s ease;
+}
+
+.letter-page.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* کاغذ */
+.paper {
+    position: relative;
+
+    width: min(720px, 92%);
+    max-height: 88vh;
+
+    overflow-y: auto;
+
+    padding: 55px 60px;
+
+    background: #fffdf7;
+
+    border-radius: 20px;
+
+    border-top: 7px solid #b77c86;
+
+    box-shadow: 0 30px 70px rgba(0,0,0,.3);
+
+    transform: translateY(30px) scale(.9);
+
+    transition: transform .5s ease;
+}
+
+.letter-page.show .paper {
+    transform: translateY(0) scale(1);
+}
+
+/* عنوان نامه */
+.paper h1 {
+    margin: 0 0 30px;
+
+    text-align: center;
+
+    color: #76505b;
+
+    font-size: 30px;
+}
+
+/* متن نامه */
+.paper p {
+    margin: 0;
+
+    color: #405047;
+
+    font-size: 18px;
+
+    line-height: 2.2;
+
+    text-align: right;
+}
+
+/* امضا */
+.signature {
+    margin-top: 35px;
+
+    text-align: center;
+
+    color: #76505b;
+
+    font-size: 21px;
+
+    font-weight: bold;
+}
+
+/* دکمه بستن */
+.close {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f4e3df;
+
+    color: #76505b;
+
+    font-size: 27px;
+
+    cursor: pointer;
+}
+
+.close:hover {
+    background: #ead0ce;
+}
+
+/* موبایل */
+@media (max-width: 600px) {
+
+    .title {
+        font-size: 23px;
+    }
+
+    .envelope {
+        width: 280px;
+        height: 185px;
+    }
+
+    .flap {
+        border-left-width: 140px;
+        border-right-width: 140px;
+        border-top-width: 105px;
+    }
+
+    .envelope-body::before {
+        border-width: 0 140px 105px 0;
+    }
+
+    .envelope-body::after {
+        border-width: 0 0 105px 140px;
+    }
+
+    .paper {
+        width: 92%;
+        padding: 48px 24px;
+    }
+
+    .paper h1 {
+        font-size: 24px;
+    }
+
+    .paper p {
+        font-size: 16px;
+        line-height: 2.05;
+    }
+}
+</style>
+
+<style>
+#floating-decorations {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+  z-index: 20;
+}
+.floating-deco {
+  position: absolute; bottom: -48px; opacity: 0;
+  animation: decoRise var(--duration, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 3px 5px rgba(120, 65, 75, .16));
+  will-change: transform, opacity;
+}
+@keyframes decoRise {
+  0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(.75); opacity: 0; }
+  12% { opacity: .9; }
+  82% { opacity: .8; }
+  100% { transform: translate3d(var(--drift, 28px), -115vh, 0) rotate(24deg) scale(1.15); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-deco { animation: none; display: none; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="floating-decorations" aria-hidden="true">
+  <span class="floating-deco" style="left:7%;font-size:25px;--duration:10s;--delay:-2s;--drift:35px">💗</span>
+  <span class="floating-deco" style="left:19%;font-size:21px;--duration:12s;--delay:-7s;--drift:-25px">🌸</span>
+  <span class="floating-deco" style="left:34%;font-size:27px;--duration:11s;--delay:-4s;--drift:30px">✨</span>
+  <span class="floating-deco" style="left:49%;font-size:23px;--duration:13s;--delay:-9s;--drift:-32px">🦋</span>
+  <span class="floating-deco" style="left:63%;font-size:26px;--duration:10s;--delay:-5s;--drift:24px">🌷</span>
+  <span class="floating-deco" style="left:77%;font-size:22px;--duration:12s;--delay:-1s;--drift:-28px">🤍</span>
+  <span class="floating-deco" style="left:91%;font-size:28px;--duration:11s;--delay:-6s;--drift:20px">💫</span>
+</div>
+
+
+<!-- شکلک‌ها -->
+<div id="emojis"></div>
+
+<!-- صفحه اول -->
+<div class="home">
+
+    <div class="title">
+        یک نامه برای خانم جلیلوند ♡
+    </div>
+
+    <div
+        class="envelope"
+        id="envelope"
+        role="button"
+        tabindex="0"
+        aria-label="باز کردن نامه"
+    >
+
+        <div class="envelope-body"></div>
+
+        <div class="flap"></div>
+
+        <div class="seal">
+            ♡
+        </div>
+
+    </div>
+
+    <div class="hint">
+        روی پاکت بزنید تا نامه‌ی تشکر باز بشه 💌
+    </div>
+
+</div>
+
+
+<!-- نامه -->
+<div
+    class="letter-page"
+    id="letterPage"
+>
+
+    <div class="paper">
+
+        <button
+            class="close"
+            id="closeBtn"
+            aria-label="بستن نامه"
+        >
+            ×
+        </button>
+
+        <h1>
+            خانم جلیلوند عزیز 🌷
+        </h1>
+
+        <p>
+            شاید هیچ جمله‌ای نتواند به‌خوبی از زحمت‌ها و مهربانی‌های شما تشکر کند،
+            اما دلمان می‌خواست این نامه‌ی کوچک را بنویسیم تا بدانید چقدر قدردان شما هستیم.
+
+            <br><br>
+
+            ممنونیم که با صبوری برایمان وقت می‌گذارید، به سؤال‌هایمان پاسخ می‌دهید
+            و با حوصله کمک می‌کنید چیزهای تازه یاد بگیریم.
+
+            <br><br>
+
+            ممنونیم برای لبخندهایتان، برای دلگرمی‌هایتان و برای تمام وقت‌هایی
+            که با مهربانی کنارمان بودید. شاید بعضی از درس‌ها با گذشت زمان
+            از یادمان بروند، اما خوبی و محبت معلمی مثل شما در خاطرمان می‌ماند.
+
+            <br><br>
+
+            کلاس شما برای ما فقط جایی برای یاد گرفتن درس‌ها نیست؛
+            جایی است که در آن تجربه‌های تازه به دست می‌آوریم و خاطره‌های قشنگ می‌سازیم.
+
+            <br><br>
+
+            امیدواریم همیشه دلتان شاد، روزهایتان پر از اتفاق‌های خوب
+            و لبخندتان همیشگی باشد. آرزو می‌کنیم همان‌قدر که شما به روزهای
+            ما زیبایی بخشیده‌اید، زندگی هم برایتان پر از شادی و آرامش باشد.
+
+            <br><br>
+
+            و یک خواهش کوچک: هر وقت فرصت داشتید، لطفاً کشوی میزتان را نگاه کنید؛
+            یک یادگاری کوچک با کلی مهر و قدردانی آنجا منتظر شماست. 🎁
+
+            <br><br>
+
+            ممنونیم که معلم ما هستید و با مهربانی‌تان در خاطره‌هایمان می‌مانید.
+
+            <br><br>
+
+            دوستتان داریم و از صمیم قلب از شما سپاسگزاریم. ♡
+        </p>
+
+        <div class="signature">
+            با مهر و سپاس فراوان، شاگردانتان ♡
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ================= شکلک‌ها ================= */
+
+const emojiContainer =
+    document.getElementById("emojis");
+
+const emojiList = [
+    "♡",
+    "🌷",
+    "🌸",
+    "✨",
+    "💌",
+    "🌼",
+    "🦋",
+    "✿"
+];
+
+function makeEmoji() {
+
+    const item =
+        document.createElement("div");
+
+    item.className = "emoji";
+
+    item.textContent =
+        emojiList[
+            Math.floor(
+                Math.random() * emojiList.length
+            )
+        ];
+
+    item.style.left =
+        Math.random() * 100 + "%";
+
+    item.style.fontSize =
+        (18 + Math.random() * 22) + "px";
+
+    item.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+    item.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    emojiContainer.appendChild(item);
+
+    setTimeout(function() {
+        item.remove();
+    }, 13000);
+}
+
+
+/* ایجاد شکلک‌های اولیه */
+for (let i = 0; i < 25; i++) {
+    makeEmoji();
+}
+
+
+/* ایجاد شکلک‌های جدید */
+setInterval(makeEmoji, 600);
+
+
+/* ================= نامه ================= */
+
+const envelope =
+    document.getElementById("envelope");
+
+const letterPage =
+    document.getElementById("letterPage");
+
+const closeBtn =
+    document.getElementById("closeBtn");
+
+
+function openLetter() {
+
+    envelope.classList.add("open");
+
+    setTimeout(function() {
+        letterPage.classList.add("show");
+    }, 700);
+}
+
+
+function closeLetter() {
+
+    letterPage.classList.remove("show");
+
+    setTimeout(function() {
+        envelope.classList.remove("open");
+    }, 400);
+}
+
+
+/* کلیک روی پاکت */
+envelope.addEventListener(
+    "click",
+    openLetter
+);
+
+
+/* باز کردن با Enter */
+envelope.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter" ||
+            event.key === " "
+        ) {
+
+            event.preventDefault();
+
+            openLetter();
+        }
+    }
+);
+
+
+/* بستن */
+closeBtn.addEventListener(
+    "click",
+    function(event) {
+
+        event.stopPropagation();
+
+        closeLetter();
+    }
+);
+
+
+/* کلیک بیرون کاغذ */
+letterPage.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target === letterPage
+        ) {
+            closeLetter();
+        }
+
+    }
+);
+
+
+/* کلید Escape */
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+            closeLetter();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
